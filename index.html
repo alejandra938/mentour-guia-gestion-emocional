@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mi Guía de Gestión Emocional – Mentour</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+  :root {
+    --purple:      #312182;
+    --purple-deep: #1f1455;
+    --gold:        #E5AD3E;
+    --gold-light:  #FDF6E4;
+    --orange:      #DE4A18;
+    --navy:        #2A4C79;
+    --white:       #FFFFFF;
+    --off:         #F6F5FD;
+    --text:        #1C1640;
+    --muted:       #6B6590;
+    --border:      rgba(49,33,130,0.10);
+  }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Outfit', system-ui, sans-serif;
+    background: var(--white);
+    color: var(--text);
+    max-width: 860px;
+    margin: 0 auto;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ── HERO ── */
+  .hero { background: var(--purple); padding: 56px 56px 72px; position: relative; overflow: hidden; }
+  .hero-iso-bg  { position:absolute; right:-48px; top:-48px; width:340px; height:340px; opacity:.07; pointer-events:none; }
+  .hero-iso-bg2 { position:absolute; left:-24px; bottom:-80px; width:200px; height:200px; opacity:.05; pointer-events:none; transform:rotate(180deg); }
+  .hero-top { display:flex; align-items:center; gap:14px; margin-bottom:52px; }
+  .hero-iso { width:42px; height:42px; flex-shrink:0; }
+  .hero-brand { font-size:15px; font-weight:800; letter-spacing:4px; text-transform:uppercase; color:var(--gold); }
+  .hero-eyebrow { font-size:11px; font-weight:700; letter-spacing:5px; text-transform:uppercase; color:rgba(229,173,62,.75); margin-bottom:16px; }
+  .hero-title { font-size:52px; font-weight:900; line-height:1.0; color:var(--white); margin-bottom:24px; }
+  .hero-title em { color:var(--gold); font-style:normal; }
+  .hero-sub { font-size:17px; font-weight:300; line-height:1.7; color:rgba(255,255,255,.68); max-width:480px; }
+
+  /* ── INTRO ── */
+  .intro { padding:36px 56px; background:var(--gold-light); border-left:5px solid var(--gold); }
+  .intro p { font-size:15px; line-height:1.85; color:#4a3e1f; }
+  .intro strong { color:#2e2400; font-weight:700; }
+
+  /* ── HOW TO USE ── */
+  .how { padding:36px 56px 28px; background:var(--white); }
+  .section-label { font-size:10px; font-weight:800; letter-spacing:4px; text-transform:uppercase; color:var(--purple); margin-bottom:16px; }
+  .how-grid { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+  .how-card { display:flex; align-items:flex-start; gap:14px; padding:16px 18px; border-radius:10px; background:var(--off); }
+  .how-badge { width:34px; height:34px; border-radius:8px; display:flex; align-items:center; justify-content:center; font-size:16px; font-weight:800; flex-shrink:0; }
+  .how-badge.green { background:#e6f4ea; color:#2e7d32; }
+  .how-badge.gold  { background:var(--gold-light); color:#8a6200; }
+  .how-txt strong { display:block; font-size:13px; font-weight:700; color:var(--text); margin-bottom:3px; }
+  .how-txt span   { font-size:12px; color:var(--muted); line-height:1.5; }
+
+  /* ── LEVEL SECTIONS ── */
+  .lvl { padding:44px 56px; }
+  .lvl:nth-child(odd)  { background:var(--white); }
+  .lvl:nth-child(even) { background:var(--off); }
+  .lvl-head { display:flex; align-items:flex-start; gap:18px; padding-bottom:20px; margin-bottom:28px; border-bottom:2px solid var(--lvl-color, var(--purple)); }
+  .lvl-num  { width:46px; height:46px; border-radius:12px; background:var(--lvl-color, var(--purple)); color:white; font-size:22px; font-weight:900; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+  .lvl-meta { flex:1; }
+  .lvl-tag  { font-size:10px; font-weight:800; letter-spacing:4px; text-transform:uppercase; color:var(--lvl-color, var(--purple)); margin-bottom:3px; }
+  .lvl-name { font-size:22px; font-weight:800; color:var(--text); }
+  .lvl-sub  { font-size:13px; font-weight:400; color:var(--muted); margin-top:3px; }
+  .lvl-1 { --lvl-color: var(--purple); }
+  .lvl-2 { --lvl-color: var(--navy); }
+  .lvl-3 { --lvl-color: #8a6200; }
+  .lvl-4 { --lvl-color: var(--orange); }
+
+  /* affirmation rows */
+  .aff-list { list-style:none; }
+  .aff-row  { display:flex; align-items:center; gap:16px; padding:13px 0; border-bottom:1px solid var(--border); }
+  .aff-row:last-child { border-bottom:none; }
+  .boxes    { display:flex; gap:10px; flex-shrink:0; }
+  .box-wrap { display:flex; flex-direction:column; align-items:center; gap:4px; }
+  .box-lbl  { font-size:8px; font-weight:800; letter-spacing:.5px; color:var(--muted); }
+  .box { width:24px; height:24px; border-radius:7px; border:2px solid #ccc; cursor:pointer; display:flex; align-items:center; justify-content:center; font-size:13px; font-weight:800; transition:all .18s; user-select:none; }
+  .box.chk  { border-color:#43a047; }
+  .box.star { border-color:var(--gold); }
+  .box.chk.on  { background:#43a047; color:#fff; border-color:#43a047; }
+  .box.star.on { background:var(--gold); color:#fff; border-color:var(--gold); }
+  .box:hover { transform:scale(1.08); }
+  .aff-txt  { font-size:15px; line-height:1.55; color:var(--text); flex:1; }
+
+  /* ── PLAN SECTION ── */
+  .plan { background:var(--purple-deep); padding:64px 56px; position:relative; overflow:hidden; }
+  .plan-iso-bg  { position:absolute; left:-60px; top:-60px; width:320px; height:320px; opacity:.05; pointer-events:none; }
+  .plan-iso-bg2 { position:absolute; right:-40px; bottom:-40px; width:220px; height:220px; opacity:.05; pointer-events:none; transform:rotate(90deg); }
+  .plan-eyebrow { font-size:10px; font-weight:800; letter-spacing:5px; text-transform:uppercase; color:rgba(229,173,62,.8); margin-bottom:12px; }
+  .plan-title   { font-size:40px; font-weight:900; line-height:1.05; color:var(--white); margin-bottom:12px; }
+  .plan-title em { color:var(--gold); font-style:normal; }
+  .plan-intro   { font-size:15px; color:rgba(255,255,255,.6); line-height:1.8; margin-bottom:40px; max-width:540px; }
+
+  /* ID bar */
+  .id-bar { display:flex; gap:24px; align-items:center; background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.1); border-radius:14px; padding:20px 28px; margin-bottom:36px; flex-wrap:wrap; }
+  .id-field { display:flex; flex-direction:column; gap:6px; flex:1; min-width:160px; }
+  .id-lbl   { font-size:10px; font-weight:800; letter-spacing:4px; text-transform:uppercase; color:rgba(255,255,255,.5); }
+  /* LIGHT input for name field */
+  .id-input {
+    background: rgba(255,255,255,0.92);
+    color: var(--text);
+    font-family:'Outfit',sans-serif;
+    font-size:17px; font-weight:600;
+    padding: 7px 12px;
+    border-radius: 8px;
+    border: none;
+    outline: none;
+    transition: box-shadow .2s;
+  }
+  .id-input::placeholder { color:rgba(49,33,130,.35); font-style:italic; font-size:15px; font-weight:300; }
+  .id-input:focus { box-shadow: 0 0 0 2px var(--gold); }
+
+  /* plan blocks */
+  .plan-block { background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.1); border-radius:16px; padding:32px; margin-bottom:24px; }
+  .plan-block-title { font-size:10px; font-weight:800; letter-spacing:4px; text-transform:uppercase; color:var(--gold); margin-bottom:24px; }
+  .pq { margin-bottom:28px; }
+  .pq:last-child { margin-bottom:0; }
+  .pq label { display:block; font-size:14px; font-weight:600; color:rgba(255,255,255,.88); line-height:1.5; margin-bottom:10px; }
+
+  /* Default dark textarea (70-20-10 cards) */
+  .pq textarea, .pq input[type=text] {
+    width:100%; background:transparent;
+    border:none; border-bottom:1px solid rgba(255,255,255,.2);
+    color:var(--white); font-family:'Outfit',sans-serif;
+    font-size:15px; padding:8px 0; outline:none;
+    transition:border-color .2s; resize:none; line-height:1.6;
+  }
+  .pq textarea::placeholder, .pq input[type=text]::placeholder { color:rgba(255,255,255,.22); font-style:italic; font-size:13px; }
+  .pq textarea:focus, .pq input[type=text]:focus { border-bottom-color:var(--gold); }
+
+  /* LIGHT textarea override — for "punto de partida" and "cómo sabré" */
+  .plan-block-light .pq textarea,
+  .plan-block-light .pq input[type=text] {
+    background: rgba(255,255,255,0.92);
+    color: var(--text);
+    border: none;
+    border-bottom: 2px solid rgba(49,33,130,.2);
+    border-radius: 6px 6px 0 0;
+    padding: 10px 12px 8px;
+  }
+  .plan-block-light .pq textarea::placeholder,
+  .plan-block-light .pq input[type=text]::placeholder { color:rgba(49,33,130,.35); font-style:italic; font-size:13px; }
+  .plan-block-light .pq textarea:focus,
+  .plan-block-light .pq input[type=text]:focus { border-bottom-color:var(--gold); box-shadow:0 2px 0 var(--gold); outline:none; }
+
+  /* 70-20-10 */
+  .model-intro p { font-size:13px; color:rgba(255,255,255,.5); line-height:1.6; margin-bottom:20px; }
+  .model-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; margin-bottom:24px; }
+  .m-card { border-radius:14px; padding:24px; }
+  .m-card.m70 { background:rgba(42,76,121,.55); border:1px solid rgba(42,76,121,.8); }
+  .m-card.m20 { background:rgba(229,173,62,.1); border:1px solid rgba(229,173,62,.3); }
+  .m-card.m10 { background:rgba(222,74,24,.1);  border:1px solid rgba(222,74,24,.3); }
+  .m-pct  { font-size:40px; font-weight:900; line-height:1; }
+  .m70 .m-pct { color:var(--white); }
+  .m20 .m-pct { color:var(--gold); }
+  .m10 .m-pct { color:#f07850; }
+  .m-name { font-size:11px; font-weight:800; letter-spacing:2px; text-transform:uppercase; color:rgba(255,255,255,.55); margin:4px 0 12px; }
+  .m-desc { font-size:11px; color:rgba(255,255,255,.38); line-height:1.55; margin-bottom:18px; }
+  .m-card .pq label { font-size:12px; }
+  .m-card .pq textarea { font-size:14px; }
+
+  .plan-finish { background:rgba(229,173,62,.08); border:1px solid rgba(229,173,62,.25); border-radius:16px; padding:32px; }
+  .plan-finish .plan-block-title { color:var(--gold); }
+
+  /* ── FOOTER ── */
+  .footer { background:#130d38; padding:36px 56px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:20px; }
+  .footer-left { display:flex; align-items:center; gap:14px; }
+  .f-iso   { width:30px; height:30px; }
+  .f-brand { font-size:13px; font-weight:800; color:rgba(255,255,255,.7); letter-spacing:3px; }
+  .f-copy  { font-size:11px; color:rgba(255,255,255,.3); margin-top:2px; }
+  .f-quote { font-size:12px; color:rgba(255,255,255,.3); font-style:italic; line-height:1.6; text-align:right; max-width:260px; }
+
+  /* ── DOWNLOAD FAB ── */
+  .dl-fab {
+    position:fixed; bottom:24px; right:24px;
+    background:var(--purple); color:var(--gold);
+    border:2.5px solid var(--gold); border-radius:50px;
+    padding:13px 22px; font-family:'Outfit',sans-serif;
+    font-size:14px; font-weight:700; cursor:pointer;
+    box-shadow:0 6px 28px rgba(49,33,130,.5);
+    transition:all .2s ease; display:flex; align-items:center;
+    gap:10px; z-index:9999; letter-spacing:.3px;
+  }
+  .dl-fab:hover { background:var(--gold); color:var(--purple-deep); transform:translateY(-2px); box-shadow:0 10px 32px rgba(49,33,130,.6); }
+  .dl-fab.done  { background:#2e7d32; border-color:#2e7d32; color:#fff; transform:none; }
+  .dl-fab svg   { flex-shrink:0; transition:inherit; }
+  .dl-note {
+    margin-top:16px; padding:11px 16px;
+    background:var(--off); border-left:3px solid var(--purple);
+    border-radius:0 8px 8px 0; font-size:12px;
+    color:var(--muted); line-height:1.65;
+  }
+  .dl-note strong { color:var(--purple); }
+  @media print { .aff-row { page-break-inside:avoid; } .plan-block { page-break-inside:avoid; } .dl-fab { display:none !important; } }
+  @media (max-width:640px) {
+    .hero { padding:40px 28px 56px; } .hero-title { font-size:36px; }
+    .intro,.how,.lvl,.plan,.footer { padding-left:28px; padding-right:28px; }
+    .model-grid { grid-template-columns:1fr; } .how-grid { grid-template-columns:1fr; }
+    .id-bar { flex-direction:column; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ── HERO ── -->
+<header class="hero">
+  <svg class="hero-iso-bg" viewBox="0 0 247.64 247.64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <path fill="#E5AD3E" d="M241.9,91.95h-21.96c-7.08,0-10.63-8.56-5.62-13.57l14.25-14.25c2.94-2.94,2.94-7.72,0-10.66l-34.29-34.29c-2.94-2.94-7.72-2.94-10.66,0l-27.93,27.93V5.98c0-3.3-2.68-5.98-5.98-5.98H97.69c-3.17,0-5.74,2.57-5.74,5.74v41.15L64.13,19.06c-2.94-2.94-7.72-2.94-10.66,0L19.17,53.36c-2.94,2.94-2.94,7.72,0,10.66l11.51,11.51c6.06,6.06,1.77,16.42-6.8,16.42H7.54C3.37,91.95,0,95.33,0,99.49v48.5c0,4.16,3.38,7.54,7.54,7.54h18.29c7.83,0,11.75,9.47,6.21,15l-14.15,14.15c-2.29,2.29-2.29,6.01,0,8.31l36.85,36.85c2.24,2.24,5.88,2.24,8.12,0l29.09-29.09v39.35c0,4.16,3.38,7.54,7.54,7.54h48.5c4.16,0,7.54-3.38,7.54-7.54v-39.5l29.08,29.08c2.34,2.34,6.12,2.34,8.46,0l36.78-36.78c2.24-2.24,2.24-5.88,0-8.12l-15.59-15.59c-4.98-4.98-1.45-13.5,5.59-13.5h21.81c3.3,0,5.98-2.68,5.98-5.98V97.69C247.64,94.52,245.07,91.95,241.9,91.95z"/>
+    <path fill="#fff" d="M93.2,96.39l0,57.05c0,3.24,2.79,5.75,6.03,5.51c34.98-2.6,63.06-28.66,67.32-61.79c0.43-3.32-2.15-6.28-5.49-6.28l-62.34,0C95.66,90.88,93.2,93.35,93.2,96.39z"/>
+  </svg>
+  <svg class="hero-iso-bg2" viewBox="0 0 247.64 247.64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <path fill="#E5AD3E" d="M241.9,91.95h-21.96c-7.08,0-10.63-8.56-5.62-13.57l14.25-14.25c2.94-2.94,2.94-7.72,0-10.66l-34.29-34.29c-2.94-2.94-7.72-2.94-10.66,0l-27.93,27.93V5.98c0-3.3-2.68-5.98-5.98-5.98H97.69c-3.17,0-5.74,2.57-5.74,5.74v41.15L64.13,19.06c-2.94-2.94-7.72-2.94-10.66,0L19.17,53.36c-2.94,2.94-2.94,7.72,0,10.66l11.51,11.51c6.06,6.06,1.77,16.42-6.8,16.42H7.54C3.37,91.95,0,95.33,0,99.49v48.5c0,4.16,3.38,7.54,7.54,7.54h18.29c7.83,0,11.75,9.47,6.21,15l-14.15,14.15c-2.29,2.29-2.29,6.01,0,8.31l36.85,36.85c2.24,2.24,5.88,2.24,8.12,0l29.09-29.09v39.35c0,4.16,3.38,7.54,7.54,7.54h48.5c4.16,0,7.54-3.38,7.54-7.54v-39.5l29.08,29.08c2.34,2.34,6.12,2.34,8.46,0l36.78-36.78c2.24-2.24,2.24-5.88,0-8.12l-15.59-15.59c-4.98-4.98-1.45-13.5,5.59-13.5h21.81c3.3,0,5.98-2.68,5.98-5.98V97.69C247.64,94.52,245.07,91.95,241.9,91.95z"/>
+  </svg>
+  <div class="hero-top">
+    <svg class="hero-iso" viewBox="0 0 247.64 247.64" xmlns="http://www.w3.org/2000/svg">
+      <path fill="#E5AD3E" d="M241.9,91.95h-21.96c-7.08,0-10.63-8.56-5.62-13.57l14.25-14.25c2.94-2.94,2.94-7.72,0-10.66l-34.29-34.29c-2.94-2.94-7.72-2.94-10.66,0l-27.93,27.93V5.98c0-3.3-2.68-5.98-5.98-5.98H97.69c-3.17,0-5.74,2.57-5.74,5.74v41.15L64.13,19.06c-2.94-2.94-7.72-2.94-10.66,0L19.17,53.36c-2.94,2.94-2.94,7.72,0,10.66l11.51,11.51c6.06,6.06,1.77,16.42-6.8,16.42H7.54C3.37,91.95,0,95.33,0,99.49v48.5c0,4.16,3.38,7.54,7.54,7.54h18.29c7.83,0,11.75,9.47,6.21,15l-14.15,14.15c-2.29,2.29-2.29,6.01,0,8.31l36.85,36.85c2.24,2.24,5.88,2.24,8.12,0l29.09-29.09v39.35c0,4.16,3.38,7.54,7.54,7.54h48.5c4.16,0,7.54-3.38,7.54-7.54v-39.5l29.08,29.08c2.34,2.34,6.12,2.34,8.46,0l36.78-36.78c2.24-2.24,2.24-5.88,0-8.12l-15.59-15.59c-4.98-4.98-1.45-13.5,5.59-13.5h21.81c3.3,0,5.98-2.68,5.98-5.98V97.69C247.64,94.52,245.07,91.95,241.9,91.95z"/>
+      <path fill="#312182" d="M93.2,96.39l0,57.05c0,3.24,2.79,5.75,6.03,5.51c34.98-2.6,63.06-28.66,67.32-61.79c0.43-3.32-2.15-6.28-5.49-6.28l-62.34,0C95.66,90.88,93.2,93.35,93.2,96.39z"/>
+    </svg>
+    <span class="hero-brand">mentour</span>
+  </div>
+  <div class="hero-eyebrow">Caminata de Poder · Post-taller</div>
+  <h1 class="hero-title">Mi guía de<br><em>gestión emocional</em></h1>
+  <p class="hero-sub">Un recordatorio de lo que descubriste en el encuentro.<br>Una brújula para el camino que sigue.</p>
+</header>
+
+<!-- ── INTRO (UPDATED TEXT + FEMININE) ── -->
+<div class="intro">
+  <p>Lo que viviste en nuestro encuentro no termina allí. <strong>Cada afirmación de la Caminata de Poder es un espejo de tu mundo interior:</strong> de lo que ya tienes y de lo que aún puedes desarrollar. Esta guía es tuya —para volver a ella, para compartirla con quienes quieras, para recordarte que <strong>las emociones pueden volverse aliadas en el logro de nuestros sueños.</strong></p>
+</div>
+
+<!-- ── HOW TO USE ── -->
+<div class="how">
+  <div class="section-label">Cómo usar esta guía</div>
+  <div class="how-grid">
+    <div class="how-card">
+      <div class="how-badge green">✓</div>
+      <div class="how-txt">
+        <strong>Marca con ✓</strong>
+        <span>Las afirmaciones donde ya te reconoces hoy. Esto ya lo llevas contigo.</span>
+      </div>
+    </div>
+    <div class="how-card">
+      <div class="how-badge gold">★</div>
+      <div class="how-txt">
+        <strong>Marca con ★</strong>
+        <span>Las que quieres trabajar y desarrollar. Aquí está tu próximo paso.</span>
+      </div>
+    </div>
+  </div>
+  <div class="dl-note">
+    <strong>Diligencia esta guía aquí mismo</strong> — marca las afirmaciones y responde las preguntas de tu plan de desarrollo. Cuando termines, usa el botón <strong>Descargar mi guía</strong> (esquina inferior derecha) para guardar una copia con todo lo que escribiste.
+  </div>
+</div>
+
+<!-- ══ NIVEL 1 ══ -->
+<section class="lvl lvl-1">
+  <div class="lvl-head">
+    <div class="lvl-num">1</div>
+    <div class="lvl-meta">
+      <div class="lvl-tag">Nivel 1</div>
+      <div class="lvl-name">Conciencia emocional</div>
+      <div class="lvl-sub">Reconocer lo que siento · La base: la relación conmigo misma</div>
+    </div>
+  </div>
+  <ul class="aff-list">
+    <li class="aff-row"><div class="boxes"><div class="box-wrap"><div class="box chk" onclick="tog(this)"></div><span class="box-lbl">✓</span></div><div class="box-wrap"><div class="box star" onclick="tog(this)"></div><span class="box-lbl">★</span></div></div><span class="aff-txt">Puedo nombrar con precisión lo que siento, más allá de "bien" o "mal".</span></li>
+    <li class="aff-row"><div class="boxes"><div class="box-wrap"><div class="box chk" onclick="tog(this)"></div><span class="box-lbl">✓</span></div><div class="box-wrap"><div class="box star" onclick="tog(this)"></div><span class="box-lbl">★</span></div></div><span class="aff-txt">Cuando algo me alegra profundamente, lo reconozco y me permito disfrutarlo.</span></li>
+    <li class="aff-row"><div class="boxes"><div class="box-wrap"><div class="box chk" onclick="tog(this)"></div><span class="box-lbl">✓</span></div><div class="box-wrap"><div class="box star" onclick="tog(this)"></div><span class="box-lbl">★</span></div></div><span class="aff-txt">Reconozco cuando una emoción está influyendo en mis decisiones, incluso antes de actuar.</span></li>
+    <li class="aff-row"><div class="boxes"><div class="box-wrap"><div class="box chk" onclick="tog(this)"></div><span class="box-lbl">✓</span></div><div class="box-wrap"><div class="box star" onclick="tog(this)"></div><span class="box-lbl">★</span></div></div><span class="aff-txt">Puedo notar con certeza que estoy llegando al límite antes de reaccionar.</span></li>
+    <li class="aff-row"><div class="boxes"><div class="box-wrap"><div class="box chk" onclick="tog(this)"></div><span class="box-lbl">✓</span></div><div class="box-wrap"><div class="box star" onclick="tog(this)"></div><span class="box-lbl">★</span></div></div><span class="aff-txt">Identifico la diferencia entre una emoción pasajera y un estado que se ha instalado por más tiempo.</span></li>
+    <li class="aff-row"><div class="boxes"><div class="box-wrap"><div class="box chk" onclick="tog(this)"></div><span class="box-lbl">✓</span></div><div class="box-wrap"><div class="box star" onclick="tog(this)"></div><span class="box-lbl">★</span></div></div><span class="aff-txt">Sé distinguir cuándo algo me afecta profundamente y cuándo simplemente tuve un mal momento.</span></li>
+  </ul>
+</section>
+
+<!-- ══ NIVEL 2 ══ -->
+<section class="lvl lvl-2">
+  <div class="lvl-head">
+    <div class="lvl-num">2</div>
+    <div class="lvl-meta">
+      <div class="lvl-tag">Nivel 2</div>
+      <div class="lvl-name">Autorregulación emocional</div>
+      <div class="lvl-sub">Gestionar lo que siento · Relación conmigo misma en momentos de intensidad</div>
+    </div>
+  </div>
+  <ul class="aff-list">
+    <li class="aff-row"><div class="boxes"><div class="box-wrap"><div class="box chk" onclick="tog(this)"></div><span class="box-lbl">✓</span></div><div class="box-wrap"><div class="box star" onclick="tog(this)"></div><span class="box-lbl">★</span></div></div><span class="aff-txt">Cuando estoy frustrada o siento rabia, puedo hacer una pausa antes de reaccionar.</span></li>
+    <li class="aff-row"><div class="boxes"><div class="box-wrap"><div class="box chk" onclick="tog(this)"></div><span class="box-lbl">✓</span></div><div class="box-wrap"><div class="box star" onclick="tog(this)"></div><span class="box-lbl">★</span></div></div><span class="aff-txt">Me permito celebrar un logro con entusiasmo genuino, sin minimizarlo ni disculparme por ello.</span></li>
+    <li class="aff-row"><div class="boxes"><div class="box-wrap"><div class="box chk" onclick="tog(this)"></div><span class="box-lbl">✓</span></div><div class="box-wrap"><div class="box star" onclick="tog(this)"></div><span class="box-lbl">★</span></div></div><span class="aff-txt">Puedo atravesar la tristeza o la decepción sin aferrarme a ellas indefinidamente.</span></li>
+    <li class="aff-row"><div class="boxes"><div class="box-wrap"><div class="box chk" onclick="tog(this)"></div><span class="box-lbl">✓</span></div><div class="box-wrap"><div class="box star" onclick="tog(this)"></div><span class="box-lbl">★</span></div></div><span class="aff-txt">Cuando algo me indigna, puedo expresarlo de forma directa y respetuosa.</span></li>
+    <li class="aff-row"><div class="boxes"><div class="box-wrap"><div class="box chk" onclick="tog(this)"></div><span class="box-lbl">✓</span></div><div class="box-wrap"><div class="box star" onclick="tog(this)"></div><span class="box-lbl">★</span></div></div><span class="aff-txt">En momentos de alta presión, tengo recursos —internos o externos— para volver a mi centro.</span></li>
+    <li class="aff-row"><div class="boxes"><div class="box-wrap"><div class="box chk" onclick="tog(this)"></div><span class="box-lbl">✓</span></div><div class="box-wrap"><div class="box star" onclick="tog(this)"></div><span class="box-lbl">★</span></div></div><span class="aff-txt">Puedo sentir miedo o incertidumbre y actuar de todas formas.</span></li>
+    <li class="aff-row"><div class="boxes"><div class="box-wrap"><div class="box chk" onclick="tog(this)"></div><span class="box-lbl">✓</span></div><div class="box-wrap"><div class="box star" onclick="tog(this)"></div><span class="box-lbl">★</span></div></div><span class="aff-txt">Puedo decir no —cuando lo considero necesario— sin sentir culpa.</span></li>
+    <li class="aff-row"><div class="boxes"><div class="box-wrap"><div class="box chk" onclick="tog(this)"></div><span class="box-lbl">✓</span></div><div class="box-wrap"><div class="box star" onclick="tog(this)"></div><span class="box-lbl">★</span></div></div><span class="aff-txt">Después de un error, puedo reconocerlo, aprender y seguir adelante sin castigarme.</span></li>
+  </ul>
+</section>
+
+<!-- ══ NIVEL 3 ══ -->
+<section class="lvl lvl-3">
+  <div class="lvl-head">
+    <div class="lvl-num">3</div>
+    <div class="lvl-meta">
+      <div class="lvl-tag">Nivel 3</div>
+      <div class="lvl-name">Empatía</div>
+      <div class="lvl-sub">Reconocer lo que sienten las demás · La relación con otras en sus estados emocionales</div>
+    </div>
+  </div>
+  <ul class="aff-list">
+    <li class="aff-row"><div class="boxes"><div class="box-wrap"><div class="box chk" onclick="tog(this)"></div><span class="box-lbl">✓</span></div><div class="box-wrap"><div class="box star" onclick="tog(this)"></div><span class="box-lbl">★</span></div></div><span class="aff-txt">Puedo estar presente para alguien que está atravesando algo difícil, sin intentar arreglarlo o cambiarlo de inmediato.</span></li>
+    <li class="aff-row"><div class="boxes"><div class="box-wrap"><div class="box chk" onclick="tog(this)"></div><span class="box-lbl">✓</span></div><div class="box-wrap"><div class="box star" onclick="tog(this)"></div><span class="box-lbl">★</span></div></div><span class="aff-txt">Me alegro genuinamente por los logros y la alegría de otras personas.</span></li>
+    <li class="aff-row"><div class="boxes"><div class="box-wrap"><div class="box chk" onclick="tog(this)"></div><span class="box-lbl">✓</span></div><div class="box-wrap"><div class="box star" onclick="tog(this)"></div><span class="box-lbl">★</span></div></div><span class="aff-txt">Reconozco cuando alguien a mi alrededor está desbordada o agotada, aunque no lo diga en voz alta.</span></li>
+    <li class="aff-row"><div class="boxes"><div class="box-wrap"><div class="box chk" onclick="tog(this)"></div><span class="box-lbl">✓</span></div><div class="box-wrap"><div class="box star" onclick="tog(this)"></div><span class="box-lbl">★</span></div></div><span class="aff-txt">Puedo acompañar la emoción de otra persona sin "contagiarme" de ella al punto de perder mi propio equilibrio.</span></li>
+    <li class="aff-row"><div class="boxes"><div class="box-wrap"><div class="box chk" onclick="tog(this)"></div><span class="box-lbl">✓</span></div><div class="box-wrap"><div class="box star" onclick="tog(this)"></div><span class="box-lbl">★</span></div></div><span class="aff-txt">Me resulta natural preguntar "¿cómo estás?" y escuchar de verdad la respuesta, sin prisa.</span></li>
+    <li class="aff-row"><div class="boxes"><div class="box-wrap"><div class="box chk" onclick="tog(this)"></div><span class="box-lbl">✓</span></div><div class="box-wrap"><div class="box star" onclick="tog(this)"></div><span class="box-lbl">★</span></div></div><span class="aff-txt">Reconozco que las personas a mi alrededor también tienen días difíciles y les doy espacio para eso.</span></li>
+  </ul>
+</section>
+
+<!-- ══ NIVEL 4 ══ -->
+<section class="lvl lvl-4">
+  <div class="lvl-head">
+    <div class="lvl-num">4</div>
+    <div class="lvl-meta">
+      <div class="lvl-tag">Nivel 4</div>
+      <div class="lvl-name">Conexión y cultura emocional</div>
+      <div class="lvl-sub">Crear entornos donde las emociones puedan existir · Impacto en el equipo, la familia y los vínculos</div>
+    </div>
+  </div>
+  <ul class="aff-list">
+    <li class="aff-row"><div class="boxes"><div class="box-wrap"><div class="box chk" onclick="tog(this)"></div><span class="box-lbl">✓</span></div><div class="box-wrap"><div class="box star" onclick="tog(this)"></div><span class="box-lbl">★</span></div></div><span class="aff-txt">Cuando veo que alguien sufre en silencio, me acerco.</span></li>
+    <li class="aff-row"><div class="boxes"><div class="box-wrap"><div class="box chk" onclick="tog(this)"></div><span class="box-lbl">✓</span></div><div class="box-wrap"><div class="box star" onclick="tog(this)"></div><span class="box-lbl">★</span></div></div><span class="aff-txt">Creo espacios donde otras pueden expresar lo que sienten sin miedo a ser juzgadas o etiquetadas.</span></li>
+    <li class="aff-row"><div class="boxes"><div class="box-wrap"><div class="box chk" onclick="tog(this)"></div><span class="box-lbl">✓</span></div><div class="box-wrap"><div class="box star" onclick="tog(this)"></div><span class="box-lbl">★</span></div></div><span class="aff-txt">Puedo dar una retroalimentación difícil con cuidado y sin perder la claridad ni la honestidad.</span></li>
+    <li class="aff-row"><div class="boxes"><div class="box-wrap"><div class="box chk" onclick="tog(this)"></div><span class="box-lbl">✓</span></div><div class="box-wrap"><div class="box star" onclick="tog(this)"></div><span class="box-lbl">★</span></div></div><span class="aff-txt">En momentos de tensión colectiva, contribuyo a la calma del grupo más de lo que contribuyo al ruido.</span></li>
+    <li class="aff-row"><div class="boxes"><div class="box-wrap"><div class="box chk" onclick="tog(this)"></div><span class="box-lbl">✓</span></div><div class="box-wrap"><div class="box star" onclick="tog(this)"></div><span class="box-lbl">★</span></div></div><span class="aff-txt">Cuando cometo un error que afecta a otras, lo asumo con responsabilidad, sin autoflagelación y sin trasladar la culpa.</span></li>
+    <li class="aff-row"><div class="boxes"><div class="box-wrap"><div class="box chk" onclick="tog(this)"></div><span class="box-lbl">✓</span></div><div class="box-wrap"><div class="box star" onclick="tog(this)"></div><span class="box-lbl">★</span></div></div><span class="aff-txt">Me reconozco como parte del ambiente laboral y emocional que se vive en mi equipo, en mi casa o en mis círculos cercanos.</span></li>
+    <li class="aff-row"><div class="boxes"><div class="box-wrap"><div class="box chk" onclick="tog(this)"></div><span class="box-lbl">✓</span></div><div class="box-wrap"><div class="box star" onclick="tog(this)"></div><span class="box-lbl">★</span></div></div><span class="aff-txt">Normalizo la conversación sobre emociones: no solo cuando hay un conflicto, sino también en los momentos cotidianos.</span></li>
+  </ul>
+</section>
+
+<!-- ══ PLAN ══ -->
+<section class="plan">
+  <svg class="plan-iso-bg" viewBox="0 0 247.64 247.64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <path fill="#E5AD3E" d="M241.9,91.95h-21.96c-7.08,0-10.63-8.56-5.62-13.57l14.25-14.25c2.94-2.94,2.94-7.72,0-10.66l-34.29-34.29c-2.94-2.94-7.72-2.94-10.66,0l-27.93,27.93V5.98c0-3.3-2.68-5.98-5.98-5.98H97.69c-3.17,0-5.74,2.57-5.74,5.74v41.15L64.13,19.06c-2.94-2.94-7.72-2.94-10.66,0L19.17,53.36c-2.94,2.94-2.94,7.72,0,10.66l11.51,11.51c6.06,6.06,1.77,16.42-6.8,16.42H7.54C3.37,91.95,0,95.33,0,99.49v48.5c0,4.16,3.38,7.54,7.54,7.54h18.29c7.83,0,11.75,9.47,6.21,15l-14.15,14.15c-2.29,2.29-2.29,6.01,0,8.31l36.85,36.85c2.24,2.24,5.88,2.24,8.12,0l29.09-29.09v39.35c0,4.16,3.38,7.54,7.54,7.54h48.5c4.16,0,7.54-3.38,7.54-7.54v-39.5l29.08,29.08c2.34,2.34,6.12,2.34,8.46,0l36.78-36.78c2.24-2.24,2.24-5.88,0-8.12l-15.59-15.59c-4.98-4.98-1.45-13.5,5.59-13.5h21.81c3.3,0,5.98-2.68,5.98-5.98V97.69C247.64,94.52,245.07,91.95,241.9,91.95z"/>
+  </svg>
+  <svg class="plan-iso-bg2" viewBox="0 0 247.64 247.64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <path fill="#E5AD3E" d="M241.9,91.95h-21.96c-7.08,0-10.63-8.56-5.62-13.57l14.25-14.25c2.94-2.94,2.94-7.72,0-10.66l-34.29-34.29c-2.94-2.94-7.72-2.94-10.66,0l-27.93,27.93V5.98c0-3.3-2.68-5.98-5.98-5.98H97.69c-3.17,0-5.74,2.57-5.74,5.74v41.15L64.13,19.06c-2.94-2.94-7.72-2.94-10.66,0L19.17,53.36c-2.94,2.94-2.94,7.72,0,10.66l11.51,11.51c6.06,6.06,1.77,16.42-6.8,16.42H7.54C3.37,91.95,0,95.33,0,99.49v48.5c0,4.16,3.38,7.54,7.54,7.54h18.29c7.83,0,11.75,9.47,6.21,15l-14.15,14.15c-2.29,2.29-2.29,6.01,0,8.31l36.85,36.85c2.24,2.24,5.88,2.24,8.12,0l29.09-29.09v39.35c0,4.16,3.38,7.54,7.54,7.54h48.5c4.16,0,7.54-3.38,7.54-7.54v-39.5l29.08,29.08c2.34,2.34,6.12,2.34,8.46,0l36.78-36.78c2.24-2.24,2.24-5.88,0-8.12l-15.59-15.59c-4.98-4.98-1.45-13.5,5.59-13.5h21.81c3.3,0,5.98-2.68,5.98-5.98V97.69C247.64,94.52,245.07,91.95,241.9,91.95z"/>
+  </svg>
+
+  <div class="plan-eyebrow">Después del taller</div>
+  <h2 class="plan-title">Mi plan de<br><em>desarrollo emocional</em></h2>
+  <p class="plan-intro">Ahora que tienes un mapa más claro de tu mundo interior, es momento de elegir un camino. Responde estas preguntas con honestidad y sin prisa —no hay respuestas incorrectas.</p>
+
+  <!-- Name + date -->
+  <div class="id-bar">
+    <div class="id-field">
+      <span class="id-lbl">Mi nombre</span>
+      <input class="id-input" type="text" placeholder="Escribe tu nombre aquí">
+    </div>
+    <div class="id-field" style="max-width:220px">
+      <span class="id-lbl">Fecha de compromiso</span>
+      <input class="id-input" type="text" placeholder="__ / __ / ____">
+    </div>
+  </div>
+
+  <!-- Punto de partida — LIGHT inputs -->
+  <div class="plan-block plan-block-light">
+    <div class="plan-block-title">El punto de partida</div>
+    <div class="pq">
+      <label>¿Qué aspecto de mi gestión emocional quiero desarrollar?<br><span style="font-weight:400;font-size:12px;color:rgba(255,255,255,.5)">(Elige una o dos de las que marcaste con ★)</span></label>
+      <textarea rows="2" placeholder="Por ejemplo: quiero desarrollar mi capacidad de pausar cuando siento rabia..."></textarea>
+    </div>
+    <div class="pq">
+      <label>¿Para qué quiero desarrollarlo? ¿Qué cambiará cuando lo logre?</label>
+      <textarea rows="2" placeholder="El impacto que tendría en mi trabajo, mis relaciones, mi bienestar..."></textarea>
+    </div>
+  </div>
+
+  <!-- 70-20-10 — dark inputs (unchanged) -->
+  <div class="plan-block">
+    <div class="plan-block-title">Modelo 70 · 20 · 10 — Mi ruta de aprendizaje</div>
+    <div class="model-intro">
+      <p>Aprendemos principalmente desde la experiencia, las relaciones y la reflexión. Este modelo te ayuda a distribuir tu energía de forma inteligente hacia lo que quieres desarrollar.</p>
+    </div>
+    <div class="model-grid">
+      <div class="m-card m70">
+        <div class="m-pct">70%</div>
+        <div class="m-name">Experiencia</div>
+        <div class="m-desc">Lo que aprendo haciendo y practicando en mi día a día</div>
+        <div class="pq">
+          <label>¿Qué situaciones cotidianas puedo usar como práctica? ¿Qué haré diferente esta semana?</label>
+          <textarea rows="4" placeholder="Qué haré diferente en el trabajo, en casa, con mi equipo..."></textarea>
+        </div>
+      </div>
+      <div class="m-card m20">
+        <div class="m-pct">20%</div>
+        <div class="m-name">Relaciones</div>
+        <div class="m-desc">Lo que aprendo de y con otras personas</div>
+        <div class="pq">
+          <label>¿A quién puedo observar, pedir retroalimentación o acompañamiento?</label>
+          <textarea rows="4" placeholder="Alguien de quien aprender, con quien practicar, a quien pedir feedback..."></textarea>
+        </div>
+      </div>
+      <div class="m-card m10">
+        <div class="m-pct">10%</div>
+        <div class="m-name">Formación</div>
+        <div class="m-desc">Lo que aprendo leyendo, escuchando y reflexionando</div>
+        <div class="pq">
+          <label>¿Qué quiero leer, escuchar, ver o explorar para profundizar?</label>
+          <textarea rows="4" placeholder="Un libro, podcast, práctica meditativa, taller, recurso..."></textarea>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Cómo sabré — LIGHT inputs + new question -->
+  <div class="plan-finish plan-block-light">
+    <div class="plan-block-title">¿Cómo sabré que he llegado?</div>
+    <div class="pq">
+      <label>¿Qué veré diferente en mí? ¿Cómo me sentiré cuando haya avanzado?</label>
+      <textarea rows="2" placeholder="Qué cambiará en cómo me relaciono conmigo misma, cómo me sentiré..."></textarea>
+    </div>
+    <div class="pq">
+      <label>¿Qué notarán las personas a mi alrededor?</label>
+      <textarea rows="2" placeholder="Qué dirán, qué observarán, cómo lo experimentarán quienes me rodean..."></textarea>
+    </div>
+    <div class="pq">
+      <label>¿En qué fechas me detendré a revisar mi avance y a pedir retroalimentación sobre lo que las personas de mi entorno están viendo diferente en mí?</label>
+      <textarea rows="2" placeholder="Por ejemplo: en 30 días hablaré con... y en 3 meses revisaré con mi equipo..."></textarea>
+    </div>
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer class="footer">
+  <div class="footer-left">
+    <svg class="f-iso" viewBox="0 0 247.64 247.64" xmlns="http://www.w3.org/2000/svg">
+      <path fill="#E5AD3E" opacity=".6" d="M241.9,91.95h-21.96c-7.08,0-10.63-8.56-5.62-13.57l14.25-14.25c2.94-2.94,2.94-7.72,0-10.66l-34.29-34.29c-2.94-2.94-7.72-2.94-10.66,0l-27.93,27.93V5.98c0-3.3-2.68-5.98-5.98-5.98H97.69c-3.17,0-5.74,2.57-5.74,5.74v41.15L64.13,19.06c-2.94-2.94-7.72-2.94-10.66,0L19.17,53.36c-2.94,2.94-2.94,7.72,0,10.66l11.51,11.51c6.06,6.06,1.77,16.42-6.8,16.42H7.54C3.37,91.95,0,95.33,0,99.49v48.5c0,4.16,3.38,7.54,7.54,7.54h18.29c7.83,0,11.75,9.47,6.21,15l-14.15,14.15c-2.29,2.29-2.29,6.01,0,8.31l36.85,36.85c2.24,2.24,5.88,2.24,8.12,0l29.09-29.09v39.35c0,4.16,3.38,7.54,7.54,7.54h48.5c4.16,0,7.54-3.38,7.54-7.54v-39.5l29.08,29.08c2.34,2.34,6.12,2.34,8.46,0l36.78-36.78c2.24-2.24,2.24-5.88,0-8.12l-15.59-15.59c-4.98-4.98-1.45-13.5,5.59-13.5h21.81c3.3,0,5.98-2.68,5.98-5.98V97.69C247.64,94.52,245.07,91.95,241.9,91.95z"/>
+      <path fill="rgba(255,255,255,.15)" d="M93.2,96.39l0,57.05c0,3.24,2.79,5.75,6.03,5.51c34.98-2.6,63.06-28.66,67.32-61.79c0.43-3.32-2.15-6.28-5.49-6.28l-62.34,0C95.66,90.88,93.2,93.35,93.2,96.39z"/>
+    </svg>
+    <div>
+      <div class="f-brand">MENTOUR</div>
+      <div class="f-copy">© mentour.co · Todos los derechos reservados</div>
+    </div>
+  </div>
+  <div class="f-quote">"El liderazgo es un viaje,<br>y cada líder tiene su propio camino."</div>
+</footer>
+
+<button class="dl-fab" id="dlBtn" onclick="downloadGuia()">
+  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+    <polyline points="7 10 12 15 17 10"/>
+    <line x1="12" y1="15" x2="12" y2="3"/>
+  </svg>
+  Descargar mi guía
+</button>
+
+<script>
+  function tog(el) {
+    el.classList.toggle('on');
+    const isChk = el.classList.contains('chk');
+    el.textContent = el.classList.contains('on') ? (isChk ? '✓' : '★') : '';
+  }
+
+  function downloadGuia() {
+    const btn = document.getElementById('dlBtn');
+
+    // Deep-clone the entire document so we don't mutate the live page
+    const clone = document.documentElement.cloneNode(true);
+
+    // ── Sync textarea live values into the clone's DOM text nodes
+    const origTAs   = document.querySelectorAll('textarea');
+    const cloneTAs  = clone.querySelectorAll('textarea');
+    origTAs.forEach((ta, i) => { cloneTAs[i].textContent = ta.value; });
+
+    // ── Sync text-input live values into the clone's value attribute
+    const origIns  = document.querySelectorAll('input[type="text"]');
+    const cloneIns = clone.querySelectorAll('input[type="text"]');
+    origIns.forEach((inp, i) => { cloneIns[i].setAttribute('value', inp.value); });
+
+    // Checkbox states (.on class + textContent) are already in the cloned DOM
+    // because we set them directly on the element via tog()
+
+    // ── Build the full HTML string and trigger download
+    const html = '<!DOCTYPE html>\n' + clone.outerHTML;
+    const blob = new Blob([html], { type: 'text/html;charset=utf-8' });
+    const url  = URL.createObjectURL(blob);
+
+    const today = new Date().toLocaleDateString('es-CO').replace(/\//g,'-');
+    const a = document.createElement('a');
+    a.href     = url;
+    a.download = `guia-mentour-${today}.html`;
+    a.style.display = 'none';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+
+    // ── Visual feedback on the button
+    const icon = btn.querySelector('svg').outerHTML;
+    btn.innerHTML = '✓ &nbsp;Descargada';
+    btn.classList.add('done');
+    setTimeout(() => {
+      btn.innerHTML = icon + ' Descargar mi guía';
+      btn.classList.remove('done');
+    }, 2800);
+  }
+</script>
+</body>
+</html>
